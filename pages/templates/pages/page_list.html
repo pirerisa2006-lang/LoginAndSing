@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+{% block title %}Páginas{% endblock %}
+{% block content %}
+<main role="main">
+  <div class="container">
+    <div class="row mt-3">
+      <div class="col-md-9 mx-auto">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2>Páginas</h2>
+          {% if request.user.is_authenticated %}
+            <a href="{% url 'pages:create' %}" class="btn btn-primary">Crear página</a>
+          {% endif %}
+        </div>
+        {% for page in object_list %}
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title">{{ page.title }}</h5>
+              <p class="card-text">{{ page.content|striptags|truncatechars:200 }}</p>
+              <a href="{% url 'pages:page' page.pk %}">Leer más</a>
+              {% if request.user.is_authenticated %}
+                | <a href="{% url 'pages:update' page.pk %}">Editar</a>
+                | <a href="{% url 'pages:delete' page.pk %}">Borrar</a>
+              {% endif %}
+            </div>
+          </div>
+        {% empty %}
+          <p>No hay páginas todavía.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

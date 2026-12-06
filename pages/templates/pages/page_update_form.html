@@ -1,0 +1,21 @@
+{% extends 'core/base.html' %}
+{% block title %}Editar página{% endblock %}
+{% block content %}
+<main role="main">
+  <div class="container">
+    <div class="row mt-3">
+      <div class="col-md-9 mx-auto">
+        <h2>Editar página</h2>
+        {% if 'ok' in request.GET %}
+          <div class="alert alert-success">Página actualizada correctamente.</div>
+        {% endif %}
+        <form method="post">{% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Actualizar</button>
+          <a href="{% url 'pages:pages' %}" class="btn btn-secondary">Volver</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

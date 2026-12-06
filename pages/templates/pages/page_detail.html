@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ object.title }}{% endblock %}
+{% block content %}
+<main role="main">
+  <div class="container">
+    <div class="row mt-3">
+      <div class="col-md-9 mx-auto">
+        <h2>{{ object.title }}</h2>
+        <div>{{ object.content|linebreaks }}</div>
+        {% if request.user.is_authenticated %}
+          <p><a href="{% url 'pages:update' object.pk %}">Editar</a> |
+             <a href="{% url 'pages:delete' object.pk %}">Borrar</a></p>
+        {% endif %}
+        <a href="{% url 'pages:pages' %}">&larr; Volver</a>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
