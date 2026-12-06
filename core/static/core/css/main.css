@@ -1,0 +1,102 @@
+main{
+    padding-top: 20px;
+}
+:root {
+    --jumbotron-padding-y: 3rem;
+}
+
+.jumbotron {
+    padding-top: var(--jumbotron-padding-y);
+    padding-bottom: var(--jumbotron-padding-y);
+    margin-bottom: 0;
+    background-color: #fff;
+}
+@media (min-width: 768px) {
+    .jumbotron {
+        padding-top: calc(var(--jumbotron-padding-y) * 2);
+        padding-bottom: calc(var(--jumbotron-padding-y) * 2);
+    }
+}
+
+.jumbotron p:last-child {
+    margin-bottom: 0;
+}
+
+.jumbotron-heading {
+    font-weight: 300;
+}
+
+.jumbotron .container {
+max-width: 40rem;
+}
+
+footer {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+footer p {
+    margin-bottom: .25rem;
+}
+
+.box-shadow { 
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05); 
+}
+
+/* ===== Paleta de colores =====
+   Verde oscuro #0E6B39 | Verde #2F9D57 | Verde claro #BDEBCB | Blanco #FFFFFF | Gris oscuro #2C2C2C */
+:root {
+    --c-dark-green: #0E6B39;
+    --c-green: #2F9D57;
+    --c-light-green: #BDEBCB;
+    --c-white: #FFFFFF;
+    --c-charcoal: #2C2C2C;
+}
+
+body { background-color: var(--c-white); color: var(--c-charcoal); }
+h1, h2, h3, h4, h5, h6 { color: var(--c-dark-green); }
+a { color: var(--c-green); }
+a:hover { color: var(--c-dark-green); }
+
+/* Barra de navegación */
+.navbar.bg-dark { background-color: var(--c-dark-green) !important; }
+.navbar-dark .navbar-brand,
+.navbar-dark .navbar-nav .nav-link { color: var(--c-white); }
+.navbar-dark .navbar-nav .nav-link { opacity: .85; }
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus { color: var(--c-light-green); opacity: 1; }
+
+/* Botones */
+.btn-primary { background-color: var(--c-green); border-color: var(--c-green); color: var(--c-white); }
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active,
+.btn-primary:not(:disabled):not(.disabled):active {
+    background-color: var(--c-dark-green); border-color: var(--c-dark-green); color: var(--c-white);
+}
+.btn-primary:focus { box-shadow: 0 0 0 .2rem rgba(47, 157, 87, .4); }
+.btn-link { color: var(--c-green); }
+.btn-link:hover { color: var(--c-dark-green); }
+.navbar .btn-link.nav-link { color: var(--c-white); }
+
+/* Tarjetas, formularios y alertas */
+.card { border-color: var(--c-light-green); }
+.card:hover { box-shadow: 0 .25rem .75rem rgba(14, 107, 57, .15); }
+.card-title { color: var(--c-dark-green); }
+.form-control:focus { border-color: var(--c-green); box-shadow: 0 0 0 .2rem rgba(47, 157, 87, .25); }
+.alert-success { background-color: var(--c-light-green); border-color: var(--c-green); color: var(--c-dark-green); }
+.lead { color: var(--c-charcoal); }
+
+/* Campos de los formularios de contraseña (los widgets de Django no traen clases de Bootstrap) */
+.auth-form input:not([type=hidden]):not([type=submit]):not([type=checkbox]) {
+    display: block;
+    width: 100%;
+    padding: .375rem .75rem;
+    border: 1px solid #ced4da;
+    border-radius: .25rem;
+    color: var(--c-charcoal);
+}
+.auth-form input:focus {
+    outline: 0;
+    border-color: var(--c-green);
+    box-shadow: 0 0 0 .2rem rgba(47, 157, 87, .25);
+}
+.auth-form ul { padding-left: 1.2rem; margin-bottom: 0; }
