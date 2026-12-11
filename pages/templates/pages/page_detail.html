@@ -6,6 +6,9 @@
     <div class="row mt-3">
       <div class="col-md-9 mx-auto">
         <h2>{{ object.title }}</h2>
+        {% if object.image %}
+          <img src="{{ object.image.url }}" alt="{{ object.title }}" class="img-fluid rounded mb-3 page-cover">
+        {% endif %}
         <div>{{ object.content|linebreaks }}</div>
         {% if request.user.is_authenticated %}
           <p><a href="{% url 'pages:update' object.pk %}">Editar</a> |

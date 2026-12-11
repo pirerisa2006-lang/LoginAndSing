@@ -100,3 +100,79 @@ a:hover { color: var(--c-dark-green); }
     box-shadow: 0 0 0 .2rem rgba(47, 157, 87, .25);
 }
 .auth-form ul { padding-left: 1.2rem; margin-bottom: 0; }
+
+/* ===== Inicio (hero estilo "Tus notas. Organizadas. Sin esfuerzo") ===== */
+:root { --c-hero: #14883F; --c-lime: #C8E000; }
+
+.hero {
+    background-color: var(--c-hero);
+    background-image: url('../img/hero-pattern.svg');
+    background-size: 240px 240px;
+    color: var(--c-white);
+    padding: 4rem 0 5rem;
+    overflow: hidden;
+}
+.hero-title {
+    color: var(--c-white);
+    font-size: 3.4rem;
+    font-weight: 500;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+}
+.hero-lead {
+    color: var(--c-white);
+    font-size: 1.2rem;
+    line-height: 1.7;
+    max-width: 34rem;
+    margin-bottom: 2rem;
+}
+.btn-hero, .btn-hero-outline {
+    padding: .9rem 2rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    margin: 0 .5rem .5rem 0;
+}
+.btn-hero { background: var(--c-white); color: var(--c-hero); border: 2px solid var(--c-white); }
+.btn-hero:hover { background: var(--c-light-green); border-color: var(--c-light-green); color: var(--c-dark-green); }
+.btn-hero-outline { background: transparent; color: var(--c-white); border: 2px solid var(--c-white); }
+.btn-hero-outline:hover { background: var(--c-white); color: var(--c-hero); }
+.hero-visual img { max-height: 430px; }
+
+@media (max-width: 991px) {
+    .hero { padding: 3rem 0; }
+    .hero-title { font-size: 2.5rem; }
+    .hero-visual { margin-top: 2rem; }
+}
+
+.features { padding: 4rem 0 2rem; }
+.feature-icon {
+    width: 72px; height: 72px; line-height: 72px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: var(--c-light-green);
+    color: var(--c-dark-green);
+    font-size: 2rem;
+}
+.latest { padding: 2rem 0 4rem; }
+
+/* Fotos de las páginas */
+.page-thumb { width: 100%; height: 100%; min-height: 160px; max-height: 220px; object-fit: cover; }
+.card > .page-thumb { height: 180px; }
+.row.no-gutters > .col-md-4 > .page-thumb { max-height: none; }
+.page-cover { width: 100%; max-height: 420px; object-fit: cover; }
+.page-form-thumb { max-height: 160px; }
+
+/* Botón secundario en verde (p. ej. "Cambiar contraseña" en el perfil) */
+.btn-outline-primary { color: var(--c-green); border-color: var(--c-green); }
+.btn-outline-primary:hover, .btn-outline-primary:focus, .btn-outline-primary:active {
+    background-color: var(--c-green); border-color: var(--c-green); color: var(--c-white);
+}
+
+/* ===== Perfil: modo lectura / edición ===== */
+#profile-form .profile-edit-actions { display: none; }
+#profile-form.is-editing .profile-edit-actions { display: block; }
+#profile-form.is-editing .profile-view-actions { display: none; }
+#profile-form [data-editable][readonly] { background-color: #f4f6f5; cursor: default; }
+#profile-form [data-editable][readonly]:focus { border-color: #ced4da; box-shadow: none; }

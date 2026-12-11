@@ -18,7 +18,12 @@ python manage.py runserver
 | Otros | — | `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `collectstatic` |
 
 ## Rutas
-- `/accounts/signup/` registro · `/accounts/login/` · `/accounts/logout/` (POST)
-- `/accounts/password_reset/` restaurar contraseña · `/accounts/password_change/`
-- `/accounts/profile/` perfil · `/accounts/profile/email/`
-- `/pages/` lista pública; `create/`, `update/<id>/`, `delete/<id>/` requieren sesión (mixin en `pages/mixins.py`)
+- `/accounts/signup/` registro · `/accounts/login/` (con **usuario o correo**) · `/accounts/logout/` (POST)
+- `/accounts/password_reset/` restaurar contraseña · `/accounts/password_change/` (botón en el perfil; vuelve al perfil al terminar)
+- `/accounts/profile/` perfil (foto, biografía, dirección, celular, enlace; los textos se editan con el botón «Editar perfil», la foto se cambia directo) · `/accounts/profile/email/`
+- `/pages/` lista y detalle solo con sesión (sin sesión muestra un botón para iniciar sesión); `create/`, `update/<id>/`, `delete/<id>/` requieren sesión (mixin en `pages/mixins.py`)
+
+## Fotos (media)
+Las páginas y el perfil guardan imágenes en `media/`. Con `DEBUG=True` Django las sirve solo.
+En producción (p. ej. PythonAnywhere) hay que mapear la URL `/media/` a la carpeta `media/` del proyecto
+en *Web → Static files* (igual que `/static/` → `staticfiles/`).

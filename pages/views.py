@@ -2,29 +2,30 @@ from django.urls import reverse, reverse_lazy
 from django.views.generic import DetailView, ListView
 from django.views.generic.edit import CreateView, DeleteView, UpdateView
 
-from .mixins import LoginRequiredMixin
+from .forms import PageCreateForm, PageForm
+from .mixins import LoginPromptMixin, LoginRequiredMixin
 from .models import Page
 
 
-# Vistas públicas
-class PageListView(ListView):
+# Lista y detalle: solo con sesión iniciada (si no, se muestra el botón de login)
+class PageListView(LoginPromptMixin, ListView):
     model = Page
 
 
-class PageDetailView(DetailView):
+class PageDetailView(LoginPromptMixin, DetailView):
     model = Page
 
 
 # Vistas protegidas con el mixin de identificación
 class PageCreate(LoginRequiredMixin, CreateView):
     model = Page
-    fields = ['title', 'content', 'order']
+    form_class = PageCreateForm
     success_url = reverse_lazy('pages:pages')
 
 
 class PageUpdate(LoginRequiredMixin, UpdateView):
     model = Page
-    fields = ['title', 'content', 'order']
+    form_class = PageForm
     template_name_suffix = '_update_form'
 
     def get_success_url(self):

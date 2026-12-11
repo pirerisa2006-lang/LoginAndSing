@@ -1,5 +1,5 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
 
 from .models import Profile
@@ -20,14 +20,35 @@ class UserCreationFormWithEmail(UserCreationForm):
         return email
 
 
+class EmailOrUsernameAuthenticationForm(AuthenticationForm):
+    """Login con nombre de usuario o correo electrónico."""
+    username = forms.CharField(
+        label='Usuario o correo electrónico',
+        max_length=254,
+        widget=forms.TextInput(attrs={'autofocus': True}),
+    )
+    error_messages = {
+        **AuthenticationForm.error_messages,
+        'invalid_login': 'Usuario o correo y contraseña incorrectos, prueba de nuevo.',
+    }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # AuthenticationForm lo limita a 150 (largo del username); un correo puede ser más largo.
+        self.fields['username'].max_length = 254
+        self.fields['username'].widget.attrs['maxlength'] = 254
+
+
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = Profile
-        fields = ['avatar', 'bio', 'link']
+        fields = ['avatar', 'bio', 'address', 'phone', 'link']
         widgets = {
             'avatar': forms.ClearableFileInput(attrs={'class': 'form-control-file mt-3'}),
-            'bio': forms.Textarea(attrs={'class': 'form-control mt-3', 'rows': 3, 'placeholder': 'Biografía'}),
-            'link': forms.URLInput(attrs={'class': 'form-control mt-3', 'placeholder': 'Enlace'}),
+            'bio': forms.Textarea(attrs={'data-editable': 'true', 'class': 'form-control mt-3', 'rows': 3, 'placeholder': 'Biografía'}),
+            'address': forms.TextInput(attrs={'data-editable': 'true', 'class': 'form-control mt-3', 'placeholder': 'Dirección', 'autocomplete': 'street-address'}),
+            'phone': forms.TextInput(attrs={'data-editable': 'true', 'class': 'form-control mt-3', 'placeholder': 'Celular (ej. 0991234567)', 'type': 'tel', 'autocomplete': 'tel'}),
+            'link': forms.URLInput(attrs={'data-editable': 'true', 'class': 'form-control mt-3', 'placeholder': 'Enlace'}),
         }
 
 

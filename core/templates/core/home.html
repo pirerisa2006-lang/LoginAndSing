@@ -2,10 +2,77 @@
 {% load static %}
 {% block title %}Inicio{% endblock %}
 {% block content %}
-<div class="container">
-  <div style="padding-top:50px; text-align:center;">
-    <h1>Web Playground</h1>
-    <p class="lead">CBV, autenticación, registros, perfiles y más</p>
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 hero-text">
+        <h1 class="hero-title">Tus páginas.<br>Creadas. Sin esfuerzo.</h1>
+        <p class="hero-lead">
+          Crea páginas desde donde estés. Ponles un título, escribe tu contenido y súbeles una foto.
+          Guías, proyectos, recuerdos o ideas: edítalas cuando quieras y mantenlas seguras,
+          porque solo se ven cuando inicias sesión. Nada se saldrá de tu control.
+        </p>
+        {% if request.user.is_authenticated %}
+          <a href="{% url 'pages:create' %}" class="btn btn-hero">Crear página</a>
+          <a href="{% url 'pages:pages' %}" class="btn btn-hero-outline">Ver páginas</a>
+        {% else %}
+          <a href="{% url 'signup' %}" class="btn btn-hero">Regístrate gratis</a>
+          <a href="{% url 'login' %}" class="btn btn-hero-outline">Iniciar sesión</a>
+        {% endif %}
+      </div>
+      <div class="col-lg-6 hero-visual">
+        <img src="{% static 'core/img/hero-mockup.svg' %}" class="img-fluid" alt="Una página con foto vista en computadora y celular">
+      </div>
+    </div>
   </div>
-</div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <h2 class="text-center mb-5">Crear una página es así de fácil</h2>
+    <div class="row text-center">
+      <div class="col-md-4 mb-4">
+        <div class="feature-icon"><i class="fa fa-pencil" aria-hidden="true"></i></div>
+        <h5>1. Escribe</h5>
+        <p>Dale un título a tu página y escribe el contenido que quieras, sin complicaciones.</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-icon"><i class="fa fa-picture-o" aria-hidden="true"></i></div>
+        <h5>2. Agrega una foto</h5>
+        <p>Cada página lleva su propia imagen para que se vea bien y sea fácil de reconocer.</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-icon"><i class="fa fa-lock" aria-hidden="true"></i></div>
+        <h5>3. Mantenlas seguras</h5>
+        <p>Tus páginas solo se ven al iniciar sesión. Edítalas o bórralas cuando quieras.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if latest_pages %}
+<section class="latest">
+  <div class="container">
+    <h2 class="text-center mb-4">Últimas páginas</h2>
+    <div class="row">
+      {% for page in latest_pages %}
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            {% if page.image %}
+              <img src="{{ page.image.url }}" class="page-thumb" alt="{{ page.title }}">
+            {% else %}
+              <img src="{% static 'core/img/placeholder.png' %}" class="page-thumb" alt="Sin foto">
+            {% endif %}
+            <div class="card-body">
+              <h5 class="card-title">{{ page.title }}</h5>
+              <p class="card-text">{{ page.content|striptags|truncatechars:90 }}</p>
+              <a href="{% url 'pages:page' page.pk %}">Leer más</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

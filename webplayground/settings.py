@@ -8,6 +8,8 @@ Producción:                DJANGO_ENV=production   -> DEBUG=False, correos por 
 import os
 from pathlib import Path
 
+from django.contrib.messages import constants as message_constants
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 ENV = os.environ.get('DJANGO_ENV', 'development')
@@ -88,7 +90,12 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# Etiquetas de mensajes -> clases de Bootstrap (error = danger)
+MESSAGE_TAGS = {message_constants.ERROR: 'danger'}
+
 # --- Autenticación ---
+# Permite iniciar sesión con nombre de usuario O con correo electrónico.
+AUTHENTICATION_BACKENDS = ['registration.backends.EmailOrUsernameBackend']
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'home'

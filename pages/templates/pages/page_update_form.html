@@ -9,8 +9,8 @@
         {% if 'ok' in request.GET %}
           <div class="alert alert-success">Página actualizada correctamente.</div>
         {% endif %}
-        <form method="post">{% csrf_token %}
-          {{ form.as_p }}
+        <form method="post" enctype="multipart/form-data">{% csrf_token %}
+          {% include 'pages/_form_fields.html' %}
           <button type="submit" class="btn btn-primary">Actualizar</button>
           <a href="{% url 'pages:pages' %}" class="btn btn-secondary">Volver</a>
         </form>

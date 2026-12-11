@@ -7,10 +7,11 @@ urlpatterns = [
     path('', include('core.urls')),
     path('pages/', include('pages.urls')),
     path('admin/', admin.site.urls),
-    # Auth de Django: login, logout, password_change, password_reset...
-    path('accounts/', include('django.contrib.auth.urls')),
-    # Nuestro registro y perfil
+    # Nuestro registro, login (usuario o correo), perfil y cambio de contraseña.
+    # Va ANTES que el auth de Django para que sus vistas tengan prioridad.
     path('accounts/', include('registration.urls')),
+    # Auth de Django: logout, password_reset...
+    path('accounts/', include('django.contrib.auth.urls')),
 ]
 
 if settings.DEBUG:

@@ -1,11 +1,13 @@
 from django import forms
+from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
+from django.contrib.messages.views import SuccessMessageMixin
 from django.urls import reverse, reverse_lazy
 from django.utils.decorators import method_decorator
 from django.views.generic import CreateView
 from django.views.generic.edit import UpdateView
 
-from .forms import EmailForm, ProfileForm, UserCreationFormWithEmail
+from .forms import EmailForm, EmailOrUsernameAuthenticationForm, ProfileForm, UserCreationFormWithEmail
 from .models import Profile
 
 
@@ -54,3 +56,16 @@ class EmailUpdate(UpdateView):
         form = super().get_form(form_class)
         form.fields['email'].widget = forms.EmailInput(attrs={'class': 'form-control mb-2', 'placeholder': 'Email'})
         return form
+
+
+class LoginView(auth_views.LoginView):
+    """Inicio de sesión con usuario o correo."""
+    authentication_form = EmailOrUsernameAuthenticationForm
+    template_name = 'registration/login.html'
+
+
+class PasswordChange(SuccessMessageMixin, auth_views.PasswordChangeView):
+    """Cambio de contraseña (requiere sesión); al terminar vuelve al perfil con un aviso."""
+    template_name = 'registration/password_change_form.html'
+    success_url = reverse_lazy('profile')
+    success_message = '¡Listo! Tu contraseña fue actualizada correctamente.'
